@@ -1,0 +1,43 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "sidelight",
+  "version": "1.8.0",
+  "description": "For Sidelight customers: check your Discord bots, review their settings, summarise server activity, post messages, run giveaways and games, handle tickets, and change bot settings. Needs a Sidelight Dashboard account.",
+  "author": {
+    "name": "Sidelight",
+    "email": "hello@sidelight.dev",
+    "url": "https://sidelight.dev"
+  },
+  "homepage": "https://sidelight.dev",
+  "repository": "https://github.com/Sidelight-Dev/chatgpt-plugin",
+  "license": "SEE LICENSE IN LICENSE",
+  "keywords": [
+    "discord",
+    "bots",
+    "community"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Sidelight",
+        "shortDescription": "Manage your Discord bots",
+        "longDescription": "For Sidelight customers: check your Discord bots, review their settings, summarise server activity, post messages, run giveaways and games, handle tickets, and change bot settings. Needs a Sidelight Dashboard account.",
+        "developerName": "Sidelight",
+        "category": "Communication",
+        "capabilities": [
+          "Interactive"
+        ],
+        "defaultPrompt": [
+          "Are my bots working?",
+          "How is our bot set up?",
+          "Summarise server activity over the last 7 days."
+        ],
+        "websiteURL": "https://sidelight.dev",
+        "privacyPolicyURL": "https://sidelight.dev/privacy/",
+        "termsOfServiceURL": "https://sidelight.dev/terms/",
+        "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png"
+      }
+    }
+  }
+}
