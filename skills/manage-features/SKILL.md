@@ -5,7 +5,7 @@ description: Run giveaways, sticky messages, games, Starboard and Levels on a Si
 
 Use the Sidelight MCP tools and follow the sidelight-data skill.
 
-If these tools aren't available, the person hasn't allowed changes, or connected before they existed. Tell them to disconnect Sidelight in ChatGPT's Plugins settings, connect it again and tick "Allow changes". Don't look for another way.
+If these tools aren't available, the person hasn't allowed changes, or connected before they existed. Tell them to disconnect Sidelight in ChatGPT's Plugins settings, connect it again and allow changes. Don't look for another way.
 
 ## Every change
 

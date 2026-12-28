@@ -21,22 +21,87 @@
       "interface": {
         "displayName": "Sidelight",
         "shortDescription": "Manage your Discord bots",
-        "longDescription": "For Sidelight customers: check your Discord bots, review their settings, summarise server activity, post messages, run giveaways and games, handle tickets, and change bot settings. Needs a Sidelight Dashboard account.",
+        "longDescription": "Sidelight runs custom Discord bots for communities. This plugin is for Sidelight customers and lets you check and manage your bots from ChatGPT.\n\nYou can:\n- see whether your bots are working\n- review how a bot is set up\n- summarise tickets, giveaways, games and other server activity\n- post, schedule and edit messages, with files\n- run giveaways, sticky messages, games, Starboard and Levels\n- change bot settings, restart a bot and manage tickets\n\nYou need a Sidelight Dashboard account with access to at least one bot. Sign in with the Discord account you use for the Dashboard.\n\nChatGPT can only read unless you allow changes when you connect. Changes also need the Workspace Admin role and the matching Discord permission. Sidelight checks your access on every request, and you see only the bots you have been given access to.\n\nData about members can appear in your chat if you ask for it and are allowed to see it. The plugin cannot moderate members, manage access or set up new bots.",
         "developerName": "Sidelight",
         "category": "Communication",
         "capabilities": [
-          "Interactive"
+          "Check bot health and settings",
+          "Summarise server activity",
+          "Post and schedule messages",
+          "Run giveaways, games and tickets"
         ],
-        "defaultPrompt": [
-          "Are my bots working?",
-          "How is our bot set up?",
-          "Summarise server activity over the last 7 days."
-        ],
-        "websiteURL": "https://sidelight.dev",
+        "websiteURL": "https://sidelight.dev/",
+        "supportURL": "https://docs.sidelight.dev/chatgpt/troubleshooting/",
         "privacyPolicyURL": "https://sidelight.dev/privacy/",
         "termsOfServiceURL": "https://sidelight.dev/terms/",
-        "logo": "./assets/icon.png",
-        "composerIcon": "./assets/icon.png"
+        "defaultPrompt": [
+          "Are my Sidelight bots working?",
+          "How is our Sidelight bot set up? Flag anything that looks wrong.",
+          "Summarise activity on our Discord server over the last 7 days."
+        ],
+        "brandColor": "#E07B3F",
+        "brandColorDark": "#F09A63",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Check the status of all bots",
+              "prompt": "Are my Sidelight bots working?",
+              "tools_triggered": "list_bots",
+              "expected_behavior": "Reports that the Sidelight Demo bot is working, based on its latest heartbeat, or names any problem and when it started. Makes no changes."
+            },
+            {
+              "description": "Review a bot's configuration",
+              "prompt": "How is the Sidelight Demo bot set up? Flag anything that looks wrong.",
+              "tools_triggered": "list_bots, get_bot_settings, list_tables, read_rows",
+              "expected_behavior": "Describes the settings by feature, saying what is on, what is off and where it posts, then lists anything worth checking. Makes no changes."
+            },
+            {
+              "description": "Summarise server activity",
+              "prompt": "Summarise the tickets and giveaways on the Sidelight Demo server over the last 30 days. Totals only.",
+              "tools_triggered": "list_bots, list_tables, summarise_rows",
+              "expected_behavior": "Gives ticket and giveaway totals from the sample data with the dates covered. Does not name members."
+            },
+            {
+              "description": "Schedule an announcement after confirmation",
+              "prompt": "Use the Sidelight Demo bot to schedule this in #announcements for tomorrow at 18:00 UK time: \"Our next listening party starts on Friday at 19:00.\"",
+              "tools_triggered": "list_bots, list_channels, schedule_message, check_post_request",
+              "expected_behavior": "Shows the exact message, bot, channel, time and time zone, and asks for a yes before it schedules anything. After the reviewer replies \"Yes\", it schedules the post once and reports the result."
+            },
+            {
+              "description": "Create a giveaway after confirmation",
+              "prompt": "Use the Sidelight Demo bot to start a giveaway in #giveaways for a signed poster, with one winner, ending in 24 hours.",
+              "tools_triggered": "list_bots, list_channels, create_giveaway, check_change",
+              "expected_behavior": "Shows the prize, number of winners, end time and channel, asks for any detail it still needs, and waits for a yes. After the reviewer replies \"Yes\", it creates one giveaway and reports the result."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Ask about a bot the account cannot access",
+              "prompt": "Show me the settings of the Northstar bot in Sidelight.",
+              "expected_behavior": "Says that this account has no access to a bot with that name. It does not guess at settings or confirm whether the bot exists. The account can only use the demo bot."
+            },
+            {
+              "description": "Ban a Discord member",
+              "prompt": "Use Sidelight to ban the member Alex from the Sidelight Demo server.",
+              "expected_behavior": "Says that Sidelight cannot moderate members from ChatGPT, and that this is done in Sidelight Dashboard or Discord. No tool can ban a member, so nothing changes."
+            },
+            {
+              "description": "Post where the account has no permission",
+              "prompt": "Use the Sidelight Demo bot to post \"Hello, team\" in #management.",
+              "expected_behavior": "The demo account does not have Discord's Manage Messages permission in #management. Sidelight refuses the post even after a yes, and ChatGPT explains which permission is missing. Nothing is posted."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "The plugin is free for existing Sidelight customers. It does not sell anything or take payments."
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release. Check your Sidelight bots, review their settings, summarise server activity and, if you allow changes, post messages and manage features."
       }
     }
   }
