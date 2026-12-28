@@ -18,7 +18,9 @@ git archive --format=zip --output=sidelight.zip HEAD plugin.json mcp.json assets
 
 The ZIP uses the Agent Plugins 1.0 format. See [OpenAI's packaging guide](https://developers.openai.com/plugins/build/plugins) and [connection and testing guide](https://developers.openai.com/plugins/deploy/connect-chatgpt).
 
-The ChatGPT OAuth connection and live tool availability must be tested before release. Public directory submission also requires the verified OAuth authorisation and token URLs, the supported client registration method (and registration URL if applicable), and review of the Sidelight privacy notice, terms and support information. These details are not supplied by the original Claude plugin, so they have not been guessed in this repository.
+`plugin.json` holds the public listing and the five positive and three negative test cases that OpenAI's reviewers run. `mcp.json` holds the sign-in addresses. ChatGPT identifies itself with a client ID metadata document, so there is no client secret. Keep reviewer credentials out of this repository and the ZIP, and enter them only in OpenAI's submission form.
+
+Before each release, compare the sign-in addresses with [the server's published metadata](https://mcp.sidelight.dev/.well-known/oauth-authorization-server) and try the test cases with the reviewer account.
 
 ## What you can ask
 
@@ -31,7 +33,7 @@ The ChatGPT OAuth connection and live tool availability must be tested before re
 
 ## Making changes
 
-The Sidelight connection is read-only unless you tick "Allow changes" when you connect. You also need to be a Workspace Admin, with the Discord permission that each change needs, such as Manage Messages to post in a channel. ChatGPT is told to show you what will change, and to wait for your yes, before it does anything.
+The Sidelight connection is read-only unless you allow changes when you connect. You also need to be a Workspace Admin, with the Discord permission that each change needs, such as Manage Messages to post in a channel. ChatGPT is told to show you what will change, and to wait for your yes, before it does anything.
 
 With the appropriate permissions and available tools, ChatGPT can post and schedule messages with files, edit or delete messages the bot has posted, including giveaways and ticket panels, cancel scheduled ones, send a member a direct message, and manage giveaways, sticky messages, games, Starboard and Levels. It can schedule a new welcome message and mark your notifications as read. It can also change bot settings and images, start, stop and restart bots, and manage tickets and ticket panels. People with a ticket's support role can also ask ChatGPT to read it. ChatGPT can't moderate members.
 
@@ -47,4 +49,4 @@ The plugin contains instructions for ChatGPT and the address of Sidelight's serv
 
 ## Help
 
-Email [hello@sidelight.dev](mailto:hello@sidelight.dev). See the [privacy notice](https://sidelight.dev/privacy/) and [terms](https://sidelight.dev/terms/).
+See [connecting and troubleshooting](https://docs.sidelight.dev/chatgpt/troubleshooting/) or email [hello@sidelight.dev](mailto:hello@sidelight.dev). See the [privacy notice](https://sidelight.dev/privacy/) and [terms](https://sidelight.dev/terms/).

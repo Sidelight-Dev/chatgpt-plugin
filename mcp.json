@@ -7,7 +7,12 @@
       "extensions": {
         "com.openai": {
           "auth": {
-            "type": "oauth"
+            "type": "oauth",
+            "authorizationUrl": "https://mcp.sidelight.dev/authorize",
+            "tokenUrl": "https://mcp.sidelight.dev/oauth/token",
+            "client": {
+              "mode": "cimd"
+            }
           }
         }
       }

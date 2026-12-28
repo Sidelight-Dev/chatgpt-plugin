@@ -5,7 +5,7 @@ description: Post, schedule, edit or cancel messages in Discord through a Sideli
 
 Use the Sidelight MCP tools and follow the sidelight-data skill.
 
-If the posting tools aren't available, the person hasn't allowed changes. Tell them to disconnect Sidelight in ChatGPT's Plugins settings, connect it again and tick "Allow changes". Don't look for another way to post.
+If the posting tools aren't available, the person hasn't allowed changes. Tell them to disconnect Sidelight in ChatGPT's Plugins settings, connect it again and allow changes. Don't look for another way to post.
 
 ## Post or schedule
 
